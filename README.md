@@ -14,13 +14,13 @@ This free skill teaches your coding agent to fix that in one loop:
 
 **Claude Code**
 ```bash
-claude plugin marketplace add OWNER/agent-ready-web-skill
+claude plugin marketplace add sojan12780/agent-ready-web-skill
 claude plugin install agent-ready-web@agent-ready-web
 ```
 
 **Cursor, Codex, Copilot, Windsurf, Gemini CLI, OpenCode and 40+ more**
 ```bash
-npx skills@latest add OWNER/agent-ready-web-skill
+npx skills@latest add sojan12780/agent-ready-web-skill
 ```
 
 **Claude.ai / Claude desktop app**

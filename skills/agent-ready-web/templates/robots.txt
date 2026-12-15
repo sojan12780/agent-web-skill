@@ -1,0 +1,28 @@
+# robots.txt - agent-ready template. Verify current bot names in each vendor's docs.
+
+# 1) User-initiated agents (fetch because a person asked) - ALLOW
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+Allow: /
+
+# 2) AI search / index bots - usually ALLOW (they decide whether you get recommended)
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+# 3) Model-training crawlers - your business decision. Uncomment to block.
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: Google-Extended
+# User-agent: CCBot
+# Disallow: /
+
+# 4) Everyone else
+User-agent: *
+Disallow: /admin/
+Disallow: /api/internal/
+Allow: /
+
+Sitemap: https://your-site.com/sitemap.xml

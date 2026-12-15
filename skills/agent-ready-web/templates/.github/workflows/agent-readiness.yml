@@ -1,0 +1,30 @@
+# Fails the build if the site's agent-readiness score drops below the threshold.
+# Put this in .github/workflows/ of your web app and set SITE_URL (repo variable) to your deployed URL.
+name: Agent readiness
+
+on:
+  deployment_status:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"   # weekly re-check
+
+jobs:
+  ax-audit:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Agent-readiness gate
+        env:
+          SITE_URL: ${{ github.event.deployment_status.environment_url || vars.SITE_URL }}
+        run: |
+          set +e
+          npx --yes ax audit "$SITE_URL" --min-score 70
+          code=$?
+          if [ "$code" -eq 3 ]; then
+            echo "::warning::ax audit API unreachable or rate-limited; not failing the build."
+            exit 0
+          fi
+          exit $code

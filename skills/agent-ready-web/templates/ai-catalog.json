@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Your Product",
+    "identifier": "did:web:your-site.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:your-site.com:mcp:main",
+      "displayName": "Your Product MCP server",
+      "description": "Search, create and manage bookings for a signed-in user.",
+      "mediaType": "application/mcp-server+json",
+      "url": "https://your-site.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "identifier": "urn:air:your-site.com:openapi:v1",
+      "displayName": "Your Product REST API",
+      "description": "Public REST API (OpenAPI 3.1).",
+      "mediaType": "application/openapi+json",
+      "url": "https://your-site.com/openapi.json"
+    },
+    {
+      "identifier": "urn:air:your-site.com:skill:booking",
+      "displayName": "Booking skill for agents",
+      "description": "SKILL.md describing how to book correctly, including fees and approval rules.",
+      "mediaType": "text/markdown",
+      "url": "https://your-site.com/skills/booking/SKILL.md"
+    }
+  ]
+}

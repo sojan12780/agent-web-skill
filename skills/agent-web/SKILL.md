@@ -1,5 +1,5 @@
 ---
-name: agent-ready-web
+name: agent-web
 description: Make a website or web app usable by AI agents, then prove it with a before/after score and a real agent run. Use when the user says "make it agent-ready", "agent-ready my site", "improve my AX / agent score", "why can't ChatGPT/Claude use my site", or asks to add robots.txt rules for AI bots, ai-catalog.json, llms.txt, WebMCP tools, MCP Apps, or agent login/payments. Not for building an AI agent itself.
 ---
 

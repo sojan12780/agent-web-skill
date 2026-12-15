@@ -1,5 +1,5 @@
 {
-  "name": "agent-ready-web",
+  "name": "agent-web",
   "owner": {
     "name": "sojan12780",
     "url": "https://github.com/sojan12780"
@@ -7,7 +7,7 @@
   "description": "Free, open-source skill that makes web apps usable by AI agents.",
   "plugins": [
     {
-      "name": "agent-ready-web",
+      "name": "agent-web",
       "source": "./",
       "description": "Make any web app usable by AI agents and prove it with a before/after score.",
       "category": "web",

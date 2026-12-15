@@ -27,9 +27,9 @@ Thanks for helping. Agent standards move fast, so corrections are the most valua
 ```bash
 # Claude Code: install from your local checkout
 claude plugin marketplace add ./
-claude plugin install agent-ready-web@agent-ready-web
+claude plugin install agent-web@agent-web
 ```
 
-Then run `/agent-ready-web <a site you own>` and check the final report.
+Then run `/agent-web <a site you own>` and check the final report.
 
 Add a line to [CHANGELOG.md](./CHANGELOG.md) under **Unreleased**.

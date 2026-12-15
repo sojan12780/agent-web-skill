@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 2.0.0
+
+- **Renamed** repo, plugin and skill from `agent-ready-web` to `agent-web`. The command is now
+  `/agent-web`. Old GitHub URLs redirect; reinstall the plugin under the new name.
+
 ## 1.1.0
 
 - Business decisions are asked in grilling rounds: numbered questions, each with a recommended answer

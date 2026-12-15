@@ -1,6 +1,6 @@
-# Agent-Ready Web
+# Agent Web Skill
 
-[![skills.sh](https://skills.sh/b/sojan12780/agent-ready-web-skill)](https://skills.sh/sojan12780/agent-ready-web-skill)
+[![skills.sh](https://skills.sh/b/sojan12780/agent-web-skill)](https://skills.sh/sojan12780/agent-web-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 **Make your web app usable by AI agents - and prove it.**
@@ -19,15 +19,19 @@ It's small, plain Markdown, works with any model, and is free for anyone to use,
 
 Pick one install per agent. Installing it two ways gives you the skill twice.
 
+> [!NOTE]
+> Renamed from `agent-ready-web` in v2.0.0. If you installed the old name, uninstall it
+> (`claude plugin uninstall agent-ready-web@agent-ready-web`) and install `agent-web` below.
+
 <details>
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin marketplace add sojan12780/agent-ready-web-skill
-claude plugin install agent-ready-web@agent-ready-web
+claude plugin marketplace add sojan12780/agent-web-skill
+claude plugin install agent-web@agent-web
 ```
 
-Update with `claude plugin marketplace update agent-ready-web`.
+Update with `claude plugin marketplace update agent-web`.
 
 </details>
 
@@ -35,8 +39,8 @@ Update with `claude plugin marketplace update agent-ready-web`.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add sojan12780/agent-ready-web-skill
-codex plugin add agent-ready-web@agent-ready-web
+codex plugin marketplace add sojan12780/agent-web-skill
+codex plugin add agent-web@agent-web
 ```
 
 </details>
@@ -45,8 +49,8 @@ codex plugin add agent-ready-web@agent-ready-web
 <summary><strong>GitHub Copilot</strong> (CLI)</summary>
 
 ```bash
-copilot plugin marketplace add sojan12780/agent-ready-web-skill
-copilot plugin install agent-ready-web@agent-ready-web
+copilot plugin marketplace add sojan12780/agent-web-skill
+copilot plugin install agent-web@agent-web
 ```
 
 </details>
@@ -55,7 +59,7 @@ copilot plugin install agent-ready-web@agent-ready-web
 <summary><strong>Gemini CLI</strong></summary>
 
 ```bash
-gemini skills install https://github.com/sojan12780/agent-ready-web-skill.git --path skills/agent-ready-web
+gemini skills install https://github.com/sojan12780/agent-web-skill.git --path skills/agent-web
 ```
 
 Re-run to update.
@@ -66,7 +70,7 @@ Re-run to update.
 <summary><strong>Cursor, Windsurf, OpenCode, Amp and other agents</strong></summary>
 
 ```bash
-npx skills@latest add sojan12780/agent-ready-web-skill        # add -a <agent> to skip the prompt
+npx skills@latest add sojan12780/agent-web-skill        # add -a <agent> to skip the prompt
 ```
 
 Update with `npx skills@latest update`.
@@ -76,7 +80,7 @@ Update with `npx skills@latest update`.
 <details>
 <summary><strong>Claude.ai / Claude desktop app</strong></summary>
 
-Download this repo as a ZIP, zip the `skills/agent-ready-web/` folder on its own, and upload it under
+Download this repo as a ZIP, zip the `skills/agent-web/` folder on its own, and upload it under
 **Settings → Capabilities → Skills**.
 
 </details>
@@ -84,7 +88,7 @@ Download this repo as a ZIP, zip the `skills/agent-ready-web/` folder on its own
 <details>
 <summary><strong>Anything else</strong></summary>
 
-Copy `skills/agent-ready-web/` into your agent's skills folder. It's plain Markdown.
+Copy `skills/agent-web/` into your agent's skills folder. It's plain Markdown.
 
 </details>
 
@@ -93,7 +97,7 @@ Copy `skills/agent-ready-web/` into your agent's skills folder. It's plain Markd
 Open your web app's repo and say:
 
 ```
-/agent-ready-web https://my-site.com
+/agent-web https://my-site.com
 ```
 
 or just *"make my site agent-ready"*, *"why can't ChatGPT book on my site?"*, *"add WebMCP tools to
@@ -135,7 +139,7 @@ firewall) returns 403 to anything headless. Blocking user-initiated agents doesn
 The agent just answers from somewhere else, often a competitor.
 
 **The Fix**: Rules for each bot type (training vs search vs user-initiated), plus a `curl` check
-against the edge, not just `robots.txt`. See [discovery.md](./skills/agent-ready-web/references/discovery.md).
+against the edge, not just `robots.txt`. See [discovery.md](./skills/agent-web/references/discovery.md).
 
 ### #2: The agent sees an empty page
 
@@ -150,23 +154,23 @@ HTML.
 **The Problem**: The agent finds the product but stalls at a date picker, a modal or a multi-step form.
 
 **The Fix**: Give it a machine interface: a documented API, an MCP server, or
-[WebMCP](./skills/agent-ready-web/references/webmcp.md) tools on the page itself. Where your business
+[WebMCP](./skills/agent-web/references/webmcp.md) tools on the page itself. Where your business
 has rules agents get wrong (fees, eligibility), write a
-[product skill](./skills/agent-ready-web/references/product-skills.md).
+[product skill](./skills/agent-web/references/product-skills.md).
 
 ### #4: The agent can't log in, get approval, or pay
 
 **The Problem**: "Give the agent your password" isn't a login strategy, and CAPTCHAs end every checkout.
 
 **The Fix**: OAuth with scopes, human approval where a person must decide
-([MCP Apps](./skills/agent-ready-web/references/mcp-apps.md)), and an agent payment protocol only if
-the business needs one. See [trust-and-payments.md](./skills/agent-ready-web/references/trust-and-payments.md).
+([MCP Apps](./skills/agent-web/references/mcp-apps.md)), and an agent payment protocol only if
+the business needs one. See [trust-and-payments.md](./skills/agent-web/references/trust-and-payments.md).
 
 ### #5: It worked last month
 
 **The Problem**: A redesign or a new WAF rule quietly breaks agents, and nobody notices.
 
-**The Fix**: A [CI gate](./skills/agent-ready-web/templates/.github/workflows/agent-readiness.yml)
+**The Fix**: A [CI gate](./skills/agent-web/templates/.github/workflows/agent-readiness.yml)
 that fails the build when the agent-readiness score drops.
 
 ## Reference
@@ -176,29 +180,29 @@ on, so having the skill installed costs almost nothing until you use it.
 
 **Skill**
 
-- **[agent-ready-web](./skills/agent-ready-web/SKILL.md)**: The loop. Measure, watch an agent fail,
+- **[agent-web](./skills/agent-web/SKILL.md)**: The loop. Measure, watch an agent fail,
   grill you on the business decisions, fix the biggest win first, re-measure, gate in CI.
 
 **References** (loaded on demand)
 
-- **[discovery.md](./skills/agent-ready-web/references/discovery.md)**: Bot types, `robots.txt`,
+- **[discovery.md](./skills/agent-web/references/discovery.md)**: Bot types, `robots.txt`,
   CDN/WAF checks, server rendering, `ai-catalog.json`, `llms.txt`.
-- **[webmcp.md](./skills/agent-ready-web/references/webmcp.md)**: Exposing in-page actions as tools
+- **[webmcp.md](./skills/agent-web/references/webmcp.md)**: Exposing in-page actions as tools
   for browser agents.
-- **[product-skills.md](./skills/agent-ready-web/references/product-skills.md)**: Shipping a skill
+- **[product-skills.md](./skills/agent-web/references/product-skills.md)**: Shipping a skill
   that teaches agents your product's rules.
-- **[mcp-apps.md](./skills/agent-ready-web/references/mcp-apps.md)**: Human-approval UI inside the
+- **[mcp-apps.md](./skills/agent-web/references/mcp-apps.md)**: Human-approval UI inside the
   agent conversation.
-- **[trust-and-payments.md](./skills/agent-ready-web/references/trust-and-payments.md)**: Agent
+- **[trust-and-payments.md](./skills/agent-web/references/trust-and-payments.md)**: Agent
   sign-in, Web Bot Auth, and payment protocols (x402, ACP/UCP, AP2).
-- **[checklist.md](./skills/agent-ready-web/references/checklist.md)**: Manual checklist for when
+- **[checklist.md](./skills/agent-web/references/checklist.md)**: Manual checklist for when
   the scanner can't run.
 
 **Templates**
 
-- **[robots.txt](./skills/agent-ready-web/templates/robots.txt)**: Starter rules for each bot type.
-- **[ai-catalog.json](./skills/agent-ready-web/templates/ai-catalog.json)**: Starter discovery file.
-- **[agent-readiness.yml](./skills/agent-ready-web/templates/.github/workflows/agent-readiness.yml)**:
+- **[robots.txt](./skills/agent-web/templates/robots.txt)**: Starter rules for each bot type.
+- **[ai-catalog.json](./skills/agent-web/templates/ai-catalog.json)**: Starter discovery file.
+- **[agent-readiness.yml](./skills/agent-web/templates/.github/workflows/agent-readiness.yml)**:
   GitHub Actions gate.
 
 Scoring uses the free, MIT-licensed [`ax`](https://www.npmjs.com/package/ax) CLI from Ora. It needs

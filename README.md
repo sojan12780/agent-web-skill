@@ -1,62 +1,87 @@
-# agent-ready-web - an open Agent Skill for making web apps usable by AI agents
+# /agent-ready-web
 
-AI agents (ChatGPT, Claude, browser agents, coding agents) are becoming a big share of web users.
-Most sites are built for humans, so agents get blocked, see empty pages, can't find the API, and give
-up at login or checkout - then recommend a competitor.
+**Make your web app usable by AI agents - and prove it.**
 
-This repo packages the **agent experience (AX)** playbook into a reusable
-[Agent Skill](https://agentskills.io) so your coding agent applies it every time you build a web app:
+AI agents (ChatGPT, Claude, Perplexity, browser and coding agents) now visit websites for people.
+Most sites block them, show them an empty JavaScript page, or lose them at login and checkout.
+The agent gives up and recommends someone else.
 
-**Measure -> Watch a real agent -> Fix -> Re-measure -> Gate in CI**
+This free skill teaches your coding agent to fix that in one loop:
 
-across five layers: **Discovery, Access, Usability, Trust, Payments.**
+> **Measure -> Watch an agent fail -> Fix -> Re-measure -> Lock it in CI**
 
-## What's inside
-```
-skills/agent-ready-web/
-  SKILL.md                         workflow, checklist, guardrails, report format
-  references/
-    discovery.md                   robots.txt by bot type, SSR, ai-catalog.json, ARD, llms.txt
-    product-skills.md              writing a SKILL.md for your own product
-    webmcp.md                      exposing in-page tools with WebMCP
-    trust-and-payments.md          Web Bot Auth, OAuth/Poppy, auth.md, x402, MPP, UCP/ACP, AP2
-    mcp-apps.md                    human-in-the-loop UI with MCP Apps
-  templates/
-    robots.txt
-    ai-catalog.json
-    .github/workflows/agent-readiness.yml   CI score gate
-```
+## Install (pick your agent)
 
-## Install
-**Any agent that supports skills (Claude Code, Codex, Cursor, Copilot, Gemini CLI, ...):**
+**Claude Code**
 ```bash
-npx skills add <your-github-user>/agent-ready-web-skill
+claude plugin marketplace add OWNER/agent-ready-web-skill
+claude plugin install agent-ready-web@agent-ready-web
 ```
-**Claude Code, manually:**
+
+**Cursor, Codex, Copilot, Windsurf, Gemini CLI, OpenCode and 40+ more**
 ```bash
-git clone https://github.com/<your-github-user>/agent-ready-web-skill
-cp -r agent-ready-web-skill/skills/agent-ready-web ~/.claude/skills/
+npx skills@latest add OWNER/agent-ready-web-skill
 ```
-**Claude.ai / Claude desktop:** zip the `skills/agent-ready-web` folder and upload it under Skills.
+
+**Claude.ai / Claude desktop app**
+Download `agent-ready-web.skill` from [Releases](../../releases) and add it under Settings -> Skills.
+
+**Any other agent**
+Copy `skills/agent-ready-web/` into your agent's skills folder. It's plain Markdown.
 
 ## Use
-Just ask your agent, e.g.:
-- "Make my site agent-ready and show me the before/after score."
-- "Add WebMCP tools for the checkout flow."
-- "Why can't ChatGPT book on our site?"
 
-The skill uses Ora's open-source, MIT-licensed [`ax` CLI](https://www.npmjs.com/package/ax)
-(`npx ax audit <url>`) for scoring when available, and falls back to a manual checklist.
+Open your web app project and say:
 
-## Credits & disclaimer
-- Built from my notes on the DeepLearning.AI short course
-  [Adapting Web Applications for AI Agents](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/),
-  created with [Ora](https://ora.ai). Take the course - it has demos and labs this summary can't replace.
-- Protocol details checked against public specs: Chrome WebMCP docs, AI Catalog / ARD (Linux Foundation),
-  MCP Apps, x402, and [ax.guide](https://ax.guide).
-- This is an independent community resource written in my own words. It is not affiliated with or
-  endorsed by DeepLearning.AI or Ora and contains no course videos, transcripts or lab code.
-- Agent standards move fast; several here are drafts. PRs to keep it current are welcome.
+```
+/agent-ready-web https://my-site.com
+```
+or just: *"make my site agent-ready"*, *"why can't ChatGPT book on my site?"*, *"add WebMCP tools to checkout"*.
+
+You get:
+```
+Agent readiness: 11 -> 84
+Tasks: "book a one-way flight" - before: FAIL at 403 / after: PASS
+Changed: robots.txt, next.config.js, app/api/..., public/.well-known/ai-catalog.json
+Can't fix in code yet: search ranking, press coverage
+Next: add WebMCP tools for seat selection
+```
+*(example output)*
+
+When a business decision comes up (block AI training bots? which payment protocol?), it asks
+**one question at a time with a recommended answer** - you can just say "yes".
+
+## What it covers
+
+| Layer | Agent's question | What the skill does |
+|---|---|---|
+| Discovery | Can I find you? | robots.txt by bot type, CDN/WAF check, `ai-catalog.json`, `llms.txt` |
+| Access | Can I read you? | server-side rendering, docs and API easy to reach |
+| Usability | Can I do the task? | API / MCP server, WebMCP page tools, product skills |
+| Trust | Who are you, who do you act for? | OAuth scopes, Web Bot Auth, approvals (MCP Apps) |
+| Payments | Can I pay? | x402, UCP/ACP, AP2 - only if you need them |
+
+Scoring uses Ora's free, MIT-licensed [`ax`](https://www.npmjs.com/package/ax) CLI. No account or API key needed.
+
+## Why a skill?
+The SKILL.md is short. The details live in `references/` and load only for the step the agent is
+on, so having it installed costs almost nothing until you use it.
+
+```
+skills/agent-ready-web/
+  SKILL.md              the loop (short)
+  references/           discovery, webmcp, mcp-apps, trust-and-payments, product-skills, checklist
+  templates/            robots.txt, ai-catalog.json, CI workflow
+```
+
+## Credits
+- Based on what I learned in the DeepLearning.AI short course
+  [Adapting Web Applications for AI Agents](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/)
+  (made with [Ora](https://ora.ai)). Take it - the demos are worth it.
+- Format inspired by Matt Pocock's [grill-me](https://github.com/mattpocock/skills) skill.
+- Independent community project written in my own words. Not affiliated with DeepLearning.AI or Ora;
+  contains no course videos, transcripts or lab code.
+- Agent standards change fast. PRs welcome.
 
 ## License
-MIT - see [LICENSE](LICENSE).
+MIT - free for everyone, including commercial use.

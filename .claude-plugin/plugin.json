@@ -1,0 +1,8 @@
+{
+  "name": "agent-ready-web",
+  "version": "1.0.0",
+  "description": "Make any web app usable by AI agents - discoverable, readable, operable, trustworthy and payable - and prove it with a score.",
+  "author": { "name": "agent-ready-web contributors" },
+  "license": "MIT",
+  "keywords": ["ai-agents", "agent-experience", "ax", "webmcp", "mcp", "seo", "llms-txt"]
+}

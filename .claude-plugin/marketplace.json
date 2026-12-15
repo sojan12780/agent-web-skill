@@ -1,0 +1,12 @@
+{
+  "name": "agent-ready-web",
+  "description": "Free, open-source skill that makes web apps agent-ready.",
+  "owner": { "name": "agent-ready-web contributors" },
+  "plugins": [
+    {
+      "name": "agent-ready-web",
+      "source": "./",
+      "description": "Make any web app usable by AI agents and prove it with a before/after score."
+    }
+  ]
+}

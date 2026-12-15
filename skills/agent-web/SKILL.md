@@ -10,7 +10,9 @@ next time they recommend someone else. Make the **whole journey** work for agent
 
 1. **Measure.** Run `npx ax@0.21.0 audit <url>` (free, no account; scans the **live** site). Note the
    score and top fixes. For localhost, use `--tunnel-cmd 'ngrok http 3000 --log stdout'` (no account)
-   or `--tunnel ora` (needs `ax login`). If it can't run, use `references/checklist.md`.
+   or `--tunnel ora` (needs `ax login`). A tunnel makes the dev server public: ask first, never tunnel
+   one with real data, admin routes or debug endpoints open, and close it after the scan.
+   If it can't run, use `references/checklist.md`.
 2. **Watch.** Ask the user for 1-3 real tasks ("book a flight under $400") - the first grilling round.
    Run each with a browser agent you have (Playwright, Claude in Chrome, a computer-use agent) and
    note exactly where it stalls. `npx ax@0.21.0 journey --domain <domain>` is free but runs only Ora's

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 2.0.2
+
+- **Security:** CI template sets `permissions: {}` so the third-party `ax` package gets no GitHub
+  token rights.
+- **Security:** localhost tunnel step warns that it makes the dev server public; ask first and close it after.
+- Bug report form reminds people to remove API keys and private data (issues are public).
+
 ## 2.0.1
 
 - **Fix:** robots.txt template let named AI bots crawl `/admin/` and `/api/internal/` (named groups

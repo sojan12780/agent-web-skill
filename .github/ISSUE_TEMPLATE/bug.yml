@@ -25,4 +25,5 @@ body:
     id: output
     attributes:
       label: Final report or error output
+      description: Issues are public. Remove API keys (ORA_API_KEY etc.), tokens, private URLs and customer data first.
       render: text

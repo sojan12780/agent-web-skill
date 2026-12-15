@@ -1,15 +1,23 @@
 # robots.txt - agent-ready template. Verify current bot names in each vendor's docs.
+#
+# IMPORTANT: a bot that matches a named User-agent group ignores the "*" group entirely.
+# So every group below repeats your private paths. Keep them in sync when you edit.
+# robots.txt is a request, not access control - protect private paths with real auth too.
 
 # 1) User-initiated agents (fetch because a person asked) - ALLOW
 User-agent: ChatGPT-User
 User-agent: Claude-User
 User-agent: Perplexity-User
+Disallow: /admin/
+Disallow: /api/internal/
 Allow: /
 
 # 2) AI search / index bots - usually ALLOW (they decide whether you get recommended)
 User-agent: OAI-SearchBot
 User-agent: Claude-SearchBot
 User-agent: PerplexityBot
+Disallow: /admin/
+Disallow: /api/internal/
 Allow: /
 
 # 3) Model-training crawlers - your business decision. Uncomment to block.

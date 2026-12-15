@@ -21,7 +21,8 @@ jobs:
           SITE_URL: ${{ github.event.deployment_status.environment_url || vars.SITE_URL }}
         run: |
           set +e
-          npx --yes ax audit "$SITE_URL" --min-score 70
+          # Pinned on purpose: bump the version deliberately after reading the ax changelog.
+          npx --yes ax@0.21.0 audit "$SITE_URL" --min-score 70
           code=$?
           if [ "$code" -eq 3 ]; then
             echo "::warning::ax audit API unreachable or rate-limited; not failing the build."

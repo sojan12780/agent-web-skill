@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 2.0.1
+
+- **Fix:** robots.txt template let named AI bots crawl `/admin/` and `/api/internal/` (named groups
+  ignore `*`). Private paths are now repeated in every group.
+- **Fix:** re-measure step now uses `--force` (audits are cached 6h, 6 forced rescans a day) and
+  notes the audit only sees deployed changes.
+- **Fix:** replaced deprecated `ax deep-journey`; custom tasks now run with a browser agent
+  (`ax journey` only runs Ora's preset tasks).
+- Localhost audits: `--tunnel-cmd` (no account) or `--tunnel ora` (needs `ax login`).
+- Pinned `ax@0.21.0` in the skill and the CI template.
+- `generate-files`: preview with `--json`, write with `--out`; warns it edits robots.txt.
+- Spoofed-user-agent curl check is labelled a smoke test, not proof.
+- `ai-catalog` npm validator labelled third-party.
+- WebMCP: declarative form API, `consequentialHint` / `untrustedContentHint`, testing flag,
+  `allow="tools"` for iframes; `execute` returns the value directly.
+- Task selection moved into the first grilling round (step 2).
+
 ## 2.0.0
 
 - **Renamed** repo, plugin and skill from `agent-ready-web` to `agent-web`. The command is now

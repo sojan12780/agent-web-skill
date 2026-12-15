@@ -4,8 +4,12 @@ Use when `npx ax audit` can't run (offline, private network, CI without npm). Ch
 
 
 Discovery
+*Last checked: 2026-12.*
+
 - [ ] `robots.txt` exists; user-initiated agents and search bots allowed; training bots a deliberate choice
-- [ ] Not blocking headless requests at CDN/WAF level (`curl -A "ChatGPT-User" -I https://site` is not 403)
+- [ ] Every named `User-agent` group repeats the private-path `Disallow` lines (named groups ignore `*`)
+- [ ] Not blocking real agents at CDN/WAF level: check the WAF's bot settings, not only
+      `curl -A "ChatGPT-User" -I https://site` (a spoofed UA is a smoke test - WAFs verify real bots by IP/signature)
 - [ ] `sitemap.xml` present; normal SEO basics (title, meta description, canonical)
 - [ ] `/.well-known/ai-catalog.json` lists real, working resources (MCP, OpenAPI, docs) and is linked from `<head>`
 - [ ] `llms.txt` (optional) is linked from the docs, not just dropped at the root

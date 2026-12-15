@@ -1,0 +1,24 @@
+name: A standard changed
+description: A bot name, spec or protocol in the references is out of date.
+labels: [standards]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Which reference?
+      placeholder: "references/discovery.md"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Vendor docs, spec, or RFC link.
+    validations:
+      required: true

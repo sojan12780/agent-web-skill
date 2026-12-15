@@ -1,12 +1,23 @@
 {
   "name": "agent-ready-web",
-  "description": "Free, open-source skill that makes web apps agent-ready.",
-  "owner": { "name": "sojan12780", "url": "https://github.com/sojan12780" },
+  "owner": {
+    "name": "sojan12780",
+    "url": "https://github.com/sojan12780"
+  },
+  "description": "Free, open-source skill that makes web apps usable by AI agents.",
   "plugins": [
     {
       "name": "agent-ready-web",
       "source": "./",
-      "description": "Make any web app usable by AI agents and prove it with a before/after score."
+      "description": "Make any web app usable by AI agents and prove it with a before/after score.",
+      "category": "web",
+      "keywords": [
+        "ai-agents",
+        "agent-experience",
+        "webmcp",
+        "mcp",
+        "llms-txt"
+      ]
     }
   ]
 }

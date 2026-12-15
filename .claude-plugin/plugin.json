@@ -1,8 +1,25 @@
 {
   "name": "agent-ready-web",
-  "version": "1.0.0",
-  "description": "Make any web app usable by AI agents - discoverable, readable, operable, trustworthy and payable - and prove it with a score.",
-  "author": { "name": "sojan12780", "url": "https://github.com/sojan12780" },
+  "version": "1.1.0",
+  "description": "Make any web app usable by AI agents - discoverable, readable, operable, trustworthy and payable - and prove it with a before/after score and a real agent run.",
+  "author": {
+    "name": "sojan12780",
+    "url": "https://github.com/sojan12780"
+  },
+  "homepage": "https://github.com/sojan12780/agent-ready-web-skill",
+  "repository": "https://github.com/sojan12780/agent-ready-web-skill",
   "license": "MIT",
-  "keywords": ["ai-agents", "agent-experience", "ax", "webmcp", "mcp", "seo", "llms-txt"]
+  "keywords": [
+    "ai-agents",
+    "agent-experience",
+    "ax",
+    "webmcp",
+    "mcp",
+    "llms-txt",
+    "robots-txt",
+    "seo"
+  ],
+  "skills": [
+    "./skills/agent-ready-web"
+  ]
 }
